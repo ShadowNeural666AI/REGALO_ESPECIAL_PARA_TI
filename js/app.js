@@ -33,16 +33,17 @@
 
     function type(el, text, speed = 22, onDone) {
       stop();
+      const safeText = String(text || "");
       currentEl = el;
-      fullText = text;
+      fullText = safeText;
       el.textContent = "";
       el.classList.add("is-typing");
 
       let i = 0;
       function step() {
-        if (i < text.length) {
-          el.textContent += text.charAt(i);
-          const ch = text.charAt(i);
+        if (i < safeText.length) {
+          const ch = safeText.charAt(i);
+          el.textContent += ch;
           i++;
           const delay = ch === "\n" ? speed * 7 : ch === "." || ch === "," ? speed * 3.5 : speed;
           activeTimer = window.setTimeout(step, delay);
@@ -56,6 +57,10 @@
     }
 
     return { type, stop, finishImmediately };
+  }
+
+  function syncBodyModalLock() {
+    document.body.classList.toggle("modal-open", Boolean(document.querySelector(".modal-overlay.is-open")));
   }
 
   const letterTyper = createTypewriter();
@@ -119,7 +124,12 @@
 
     if (!openGiftBtn || !welcomeScreen) return;
 
+    let opened = false;
     openGiftBtn.addEventListener("click", (e) => {
+      if (opened) return;
+      opened = true;
+      openGiftBtn.disabled = true;
+
       if (window.RomanticEffects) {
         window.RomanticEffects.burst("celebracion", e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
       }
@@ -132,7 +142,8 @@
         mainExp.classList.add("is-visible");
         mainExp.setAttribute("aria-hidden", "false");
         topBar.classList.add("is-visible");
-        window.scrollTo({ top: 0, behavior: "instant" });
+        document.querySelectorAll("#mi-amor .reveal").forEach((el) => el.classList.add("in-view"));
+        window.scrollTo(0, 0);
       }, 420);
 
       window.setTimeout(() => {
@@ -160,12 +171,17 @@
     if (titleEl) titleEl.textContent = config.pareja.tituloContador;
 
     const startDate = new Date(`${config.pareja.fechaInicio}T00:00:00`);
+    if (Number.isNaN(startDate.getTime())) {
+      wrap.hidden = true;
+      return;
+    }
     const daysEl = document.getElementById("count-days");
     const hoursEl = document.getElementById("count-hours");
     const minutesEl = document.getElementById("count-minutes");
     const secondsEl = document.getElementById("count-seconds");
 
     function updateCounter() {
+      if (document.hidden) return;
       const now = new Date();
       const diffMs = Math.max(0, now - startDate);
       const totalSeconds = Math.floor(diffMs / 1000);
@@ -182,30 +198,34 @@
 
     updateCounter();
     window.setInterval(updateCounter, 1000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) updateCounter();
+    });
   }
 
   // ------------------------------------------------------------
-  // 4. CARTA ROMÁNTICA INTERACTIVA
+  // 4. CARTA ROMÁNTICA INTERACTIVA (SUPERPUESTA)
   // ------------------------------------------------------------
   function setupLetter() {
     const envelope = document.getElementById("romantic-envelope");
     const toggleBtn = document.getElementById("toggle-letter-btn");
     const toggleLabel = document.getElementById("toggle-letter-label");
+    const letterModal = document.getElementById("letter-modal");
+    const modalCloseBtn = document.getElementById("letter-modal-close");
     const paper = document.getElementById("letter-paper");
     const contentEl = document.getElementById("letter-content");
     const replayBtn = document.getElementById("replay-letter-btn");
     const showFullBtn = document.getElementById("show-full-letter-btn");
     const closeBtn = document.getElementById("close-letter-btn");
 
-    if (!envelope || !toggleBtn || !paper || !contentEl) return;
+    if (!envelope || !toggleBtn || !letterModal || !paper || !contentEl) return;
 
     let isOpen = false;
+    let openTimer = null;
 
     function openLetter(triggerEvent) {
       isOpen = true;
       envelope.classList.add("is-open");
-      paper.classList.add("is-open");
-      paper.setAttribute("aria-hidden", "false");
       toggleBtn.setAttribute("aria-expanded", "true");
       toggleLabel.textContent = "💌 Carta abierta";
 
@@ -215,18 +235,28 @@
         window.RomanticEffects.burst("corazones", x, y);
       }
 
-      letterTyper.type(contentEl, config.carta.texto, 20);
-      window.setTimeout(() => {
-        paper.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }, 280);
+      if (openTimer) clearTimeout(openTimer);
+      openTimer = window.setTimeout(() => {
+        if (!isOpen) return;
+        paper.scrollTop = 0;
+        letterModal.classList.add("is-open");
+        letterModal.setAttribute("aria-hidden", "false");
+        syncBodyModalLock();
+        letterTyper.type(contentEl, config.carta.texto, 20);
+      }, 220);
     }
 
     function closeLetter() {
+      if (openTimer) {
+        clearTimeout(openTimer);
+        openTimer = null;
+      }
       isOpen = false;
       letterTyper.stop();
       envelope.classList.remove("is-open");
-      paper.classList.remove("is-open");
-      paper.setAttribute("aria-hidden", "true");
+      letterModal.classList.remove("is-open");
+      letterModal.setAttribute("aria-hidden", "true");
+      syncBodyModalLock();
       toggleBtn.setAttribute("aria-expanded", "false");
       toggleLabel.textContent = config.carta.botonAbrir;
     }
@@ -255,9 +285,18 @@
       });
     }
 
-    if (closeBtn) {
-      closeBtn.addEventListener("click", closeLetter);
-    }
+    if (modalCloseBtn) modalCloseBtn.addEventListener("click", closeLetter);
+    if (closeBtn) closeBtn.addEventListener("click", closeLetter);
+
+    letterModal.addEventListener("click", (e) => {
+      if (e.target === letterModal) closeLetter();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && letterModal.classList.contains("is-open")) {
+        closeLetter();
+      }
+    });
   }
 
   // ------------------------------------------------------------
@@ -286,13 +325,13 @@
       lightboxDesc.textContent = item.descripcion;
       lightbox.classList.add("is-open");
       lightbox.setAttribute("aria-hidden", "false");
-      document.body.classList.add("modal-open");
+      syncBodyModalLock();
     }
 
     function closeLightbox() {
       lightbox.classList.remove("is-open");
       lightbox.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("modal-open");
+      syncBodyModalLock();
     }
 
     grid.innerHTML = "";
@@ -301,26 +340,44 @@
       card.className = "memory-card reveal";
       card.style.transitionDelay = `${index * 70}ms`;
 
-      card.innerHTML = `
-        <div class="memory-frame" role="button" tabindex="0" aria-label="Ver fotografía: ${item.titulo}">
-          <img src="${item.imagen}" alt="${item.titulo}" loading="lazy" />
-          <button
-            class="replace-photo-btn"
-            type="button"
-            title="Probar otra foto desde tu dispositivo"
-            aria-label="Cambiar foto de ${item.titulo}"
-          >📷</button>
-        </div>
-        <div class="memory-meta">
-          <span class="memory-date">${item.fecha}</span>
-          <h3 class="memory-title">${item.titulo}</h3>
-          <p class="memory-desc">${item.descripcion}</p>
-        </div>
-      `;
+      const frame = document.createElement("div");
+      frame.className = "memory-frame";
+      frame.setAttribute("role", "button");
+      frame.setAttribute("tabindex", "0");
+      frame.setAttribute("aria-label", `Ver fotografía: ${item.titulo}`);
 
-      const frame = card.querySelector(".memory-frame");
-      const img = card.querySelector("img");
-      const replaceBtn = card.querySelector(".replace-photo-btn");
+      const img = document.createElement("img");
+      img.src = item.imagen;
+      img.alt = item.titulo;
+      img.loading = "lazy";
+      img.decoding = "async";
+
+      const replaceBtn = document.createElement("button");
+      replaceBtn.className = "replace-photo-btn";
+      replaceBtn.type = "button";
+      replaceBtn.title = "Probar otra foto desde tu dispositivo";
+      replaceBtn.setAttribute("aria-label", `Cambiar foto de ${item.titulo}`);
+      replaceBtn.textContent = "📷";
+
+      frame.append(img, replaceBtn);
+
+      const meta = document.createElement("div");
+      meta.className = "memory-meta";
+
+      const dateEl = document.createElement("span");
+      dateEl.className = "memory-date";
+      dateEl.textContent = item.fecha;
+
+      const titleEl = document.createElement("h3");
+      titleEl.className = "memory-title";
+      titleEl.textContent = item.titulo;
+
+      const descEl = document.createElement("p");
+      descEl.className = "memory-desc";
+      descEl.textContent = item.descripcion;
+
+      meta.append(dateEl, titleEl, descEl);
+      card.append(frame, meta);
 
       frame.addEventListener("click", (e) => {
         if (e.target.closest(".replace-photo-btn")) return;
@@ -352,19 +409,21 @@
       photoPicker.addEventListener("change", () => {
         if (pendingReplaceIndex === null || !photoPicker.files || !photoPicker.files[0]) return;
         const file = photoPicker.files[0];
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const item = memories[pendingReplaceIndex];
-          if (item && item._imgEl && typeof ev.target.result === "string") {
-            item.imagen = ev.target.result;
-            item._imgEl.src = ev.target.result;
-            if (window.RomanticEffects) {
-              window.RomanticEffects.burst("destellos", window.innerWidth / 2, window.innerHeight / 2);
-            }
-          }
-          pendingReplaceIndex = null;
-        };
-        reader.readAsDataURL(file);
+        const item = memories[pendingReplaceIndex];
+        pendingReplaceIndex = null;
+        if (!item || !item._imgEl) return;
+
+        if (item._objectUrl) {
+          URL.revokeObjectURL(item._objectUrl);
+        }
+        const objectUrl = URL.createObjectURL(file);
+        item._objectUrl = objectUrl;
+        item.imagen = objectUrl;
+        item._imgEl.src = objectUrl;
+
+        if (window.RomanticEffects) {
+          window.RomanticEffects.burst("destellos", window.innerWidth / 2, window.innerHeight / 2);
+        }
       });
     }
 
@@ -423,7 +482,7 @@
 
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");
-      document.body.classList.add("modal-open");
+      syncBodyModalLock();
 
       if (window.RomanticEffects) {
         const x = (event && event.clientX) || window.innerWidth / 2;
@@ -436,7 +495,7 @@
       modalTyper.stop();
       modal.classList.remove("is-open");
       modal.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("modal-open");
+      syncBodyModalLock();
     }
 
     grid.innerHTML = "";
@@ -445,13 +504,25 @@
       btn.type = "button";
       btn.className = "surprise-btn";
       btn.dataset.surpriseId = item.id;
-      btn.innerHTML = `
-        <span class="surprise-icon" aria-hidden="true">${item.icono}</span>
-        <span class="surprise-text-wrap">
-          <span class="surprise-label">${item.etiqueta}</span>
-          <span class="surprise-sub">Toca para descubrir tu mensaje ✨</span>
-        </span>
-      `;
+
+      const iconEl = document.createElement("span");
+      iconEl.className = "surprise-icon";
+      iconEl.setAttribute("aria-hidden", "true");
+      iconEl.textContent = item.icono;
+
+      const textWrap = document.createElement("span");
+      textWrap.className = "surprise-text-wrap";
+
+      const labelEl = document.createElement("span");
+      labelEl.className = "surprise-label";
+      labelEl.textContent = item.etiqueta;
+
+      const subEl = document.createElement("span");
+      subEl.className = "surprise-sub";
+      subEl.textContent = "Toca para descubrir tu mensaje ✨";
+
+      textWrap.append(labelEl, subEl);
+      btn.append(iconEl, textWrap);
       btn.addEventListener("click", (e) => openSurprise(item, e));
       grid.appendChild(btn);
     });
@@ -479,7 +550,12 @@
     });
 
     if (sendHeartsBtn) {
+      let lastBurstAt = 0;
       sendHeartsBtn.addEventListener("click", (e) => {
+        const now = Date.now();
+        if (now - lastBurstAt < 450) return;
+        lastBurstAt = now;
+
         if (window.RomanticEffects) {
           window.RomanticEffects.burst("celebracion", e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
           window.setTimeout(() => {

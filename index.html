@@ -113,6 +113,7 @@
               src="assets/images/oso-corazon.jpg"
               alt="Oso de peluche tierno abrazando un corazón luminoso"
               class="showcase-img"
+              decoding="async"
             />
             <figcaption id="bear-caption" class="piece-caption">
               Un abrazo eterno lleno de cariño
@@ -131,6 +132,7 @@
               src="assets/images/ramo-rosas.jpg"
               alt="Ramo elegante de rosas rojas iluminadas con destellos dorados"
               class="showcase-img"
+              decoding="async"
             />
             <figcaption id="roses-caption" class="piece-caption">
               Rosas que nunca se marchitan, como mi amor por ti
@@ -200,29 +202,6 @@
               <span id="toggle-letter-label" class="btn-text">💌 Abrir mi carta</span>
             </button>
           </div>
-
-          <!-- Papel de la carta con efecto de escritura progresiva -->
-          <article id="letter-paper" class="letter-paper" aria-hidden="true">
-            <div class="letter-ornament top" aria-hidden="true">✦ ♥ ✦</div>
-
-            <div id="letter-content" class="letter-content" aria-live="polite"></div>
-
-            <p id="letter-signature" class="letter-signature">Siempre tuyo/a ❤️</p>
-
-            <div class="letter-actions">
-              <button id="replay-letter-btn" class="btn-ghost" type="button">
-                ✨ Volver a escribir
-              </button>
-              <button id="show-full-letter-btn" class="btn-ghost" type="button">
-                Ver completa
-              </button>
-              <button id="close-letter-btn" class="btn-ghost" type="button">
-                Guardar carta
-              </button>
-            </div>
-
-            <div class="letter-ornament bottom" aria-hidden="true">✦ ♥ ✦</div>
-          </article>
         </div>
       </div>
     </section>
@@ -285,6 +264,44 @@
   </main>
 
   <!-- =========================================================
+       MODAL INTERACTIVO DE LA CARTA ROMÁNTICA
+       ========================================================= -->
+  <div
+    id="letter-modal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="letter-section-title"
+    aria-hidden="true"
+  >
+    <article id="letter-paper" class="letter-paper">
+      <button id="letter-modal-close" class="modal-close" type="button" aria-label="Cerrar carta">
+        ✕
+      </button>
+
+      <div class="letter-ornament top" aria-hidden="true">✦ ♥ ✦</div>
+
+      <div id="letter-content" class="letter-content" aria-live="polite"></div>
+
+      <p id="letter-signature" class="letter-signature">Siempre tuyo/a ❤️</p>
+
+      <div class="letter-actions">
+        <button id="replay-letter-btn" class="btn-ghost" type="button">
+          ✨ Volver a escribir
+        </button>
+        <button id="show-full-letter-btn" class="btn-ghost" type="button">
+          Ver completa
+        </button>
+        <button id="close-letter-btn" class="btn-ghost" type="button">
+          Guardar carta
+        </button>
+      </div>
+
+      <div class="letter-ornament bottom" aria-hidden="true">✦ ♥ ✦</div>
+    </article>
+  </div>
+
+  <!-- =========================================================
        MODAL INTERACTIVO DE SORPRESAS
        ========================================================= -->
   <div
@@ -307,6 +324,8 @@
           src="assets/images/rosa-especial.jpg"
           alt="Rosa roja luminosa para mi persona favorita"
           class="modal-rose-img"
+          loading="lazy"
+          decoding="async"
         />
       </div>
 

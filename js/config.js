@@ -154,7 +154,6 @@ TE AMO CON TODO MI CORAZÓN. ❤️`,
         etiqueta: "PRESIONA PARA UNA SORPRESA",
         tituloModal: "¡Sorpresa de amor para ti! ✨",
         efecto: "celebracion",
-        esPromesa: true,
         mensajes: [
           "✨ VALE INFINITO DE AMOR ✨\n\nEste vale es canjeable en cualquier momento por:\n• Un abrazo largo que cure cualquier cansancio\n• Mil besos llenos de ternura\n• Una cita especial solo para nosotros dos\n• Y mi promesa de amarte hoy, mañana y siempre. ❤️",
           "✨ PROMESA BAJO LAS ESTRELLAS ✨\n\nPrometo celebrar tus logros, sostener tu mano en los retos, escucharte con el corazón y recordarte todos los días lo maravillosa persona que eres. ❤️"
