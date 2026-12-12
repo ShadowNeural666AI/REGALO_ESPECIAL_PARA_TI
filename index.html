@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Un Regalo Especial Para Ti ❤️</title>
+  <meta name="description" content="Un regalo digital sorpresa lleno de amor, ternura y recuerdos especiales." />
+
+  <!-- Tipografías elegantes, modernas y cursivas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="welcome-active">
+  <!-- Lienzo ambiental de corazones flotantes, pétalos de rosas y partículas brillantes -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Luces románticas ambientales -->
+  <div class="ambient-lights" aria-hidden="true">
+    <span class="glow glow-crimson"></span>
+    <span class="glow glow-rose"></span>
+    <span class="glow glow-gold"></span>
+  </div>
+
+  <!-- =========================================================
+       3. PANTALLA DE BIENVENIDA
+       ========================================================= -->
+  <section id="welcome-screen" class="welcome-screen" aria-label="Pantalla de bienvenida">
+    <div class="welcome-card">
+      <div class="welcome-seal" aria-hidden="true">
+        <span class="seal-ring"></span>
+        <span class="seal-heart">❤</span>
+      </div>
+
+      <p id="welcome-eyebrow" class="eyebrow">Un detalle creado solo para ti</p>
+
+      <h1 id="welcome-title" class="welcome-title">
+        HE PREPARADO ALGO ESPECIAL PARA TI ❤️
+      </h1>
+
+      <p id="welcome-subtitle" class="welcome-subtitle">
+        Porque hay personas que llegan a nuestra vida y la convierten en algo maravilloso...
+      </p>
+
+      <button id="open-gift-btn" class="btn-luxury btn-pulse" type="button">
+        <span class="btn-shine" aria-hidden="true"></span>
+        <span id="open-gift-label" class="btn-text">💌 ABRIR MI REGALO</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Cortina romántica de transición -->
+  <div id="transition-veil" class="transition-veil" aria-hidden="true">
+    <div class="veil-heart">❤️</div>
+  </div>
+
+  <!-- =========================================================
+       NAVEGACIÓN FLOTANTE
+       ========================================================= -->
+  <header id="top-bar" class="top-bar" aria-label="Navegación principal">
+    <div class="top-bar-inner">
+      <a href="#mi-amor" class="brand-mark">
+        <span class="brand-heart" aria-hidden="true">♥</span>
+        <span id="brand-name">Mi Amor</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Secciones del regalo">
+        <a href="#mi-amor">Mi Amor</a>
+        <a href="#carta">Mi Carta</a>
+        <a href="#recuerdos">Recuerdos</a>
+        <a href="#sorpresas">Sorpresas</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       EXPERIENCIA PRINCIPAL
+       ========================================================= -->
+  <main id="main-experience" class="main-experience" aria-hidden="true">
+
+    <!-- 4. SECCIÓN PRINCIPAL: MI AMOR -->
+    <section id="mi-amor" class="section hero-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p id="hero-eyebrow" class="eyebrow">Mi Amor</p>
+          <h2 id="hero-title" class="hero-title">TE AMO, MI AMOR ❤️</h2>
+          <p id="hero-subtitle" class="hero-subtitle">
+            Eres mi pensamiento favorito al despertar y el sueño más bonito al cerrar los ojos.
+          </p>
+        </div>
+
+        <!-- Composición central: Oso abrazando corazón + Ramo de rosas + Corazones luminosos -->
+        <div class="love-showcase reveal">
+          <div class="showcase-aura" aria-hidden="true"></div>
+
+          <div class="floating-lum-hearts" aria-hidden="true">
+            <span class="lum-heart lh-1">❤</span>
+            <span class="lum-heart lh-2">♥</span>
+            <span class="lum-heart lh-3">✦</span>
+            <span class="lum-heart lh-4">❤</span>
+            <span class="lum-heart lh-5">✦</span>
+            <span class="lum-heart lh-6">♥</span>
+          </div>
+
+          <figure class="showcase-piece piece-bear">
+            <div class="piece-glow"></div>
+            <img
+              src="assets/images/oso-corazon.jpg"
+              alt="Oso de peluche tierno abrazando un corazón luminoso"
+              class="showcase-img"
+            />
+            <figcaption id="bear-caption" class="piece-caption">
+              Un abrazo eterno lleno de cariño
+            </figcaption>
+          </figure>
+
+          <div class="showcase-divider" aria-hidden="true">
+            <span class="divider-line"></span>
+            <span class="divider-heart">❤️</span>
+            <span class="divider-line"></span>
+          </div>
+
+          <figure class="showcase-piece piece-roses">
+            <div class="piece-glow piece-glow-crimson"></div>
+            <img
+              src="assets/images/ramo-rosas.jpg"
+              alt="Ramo elegante de rosas rojas iluminadas con destellos dorados"
+              class="showcase-img"
+            />
+            <figcaption id="roses-caption" class="piece-caption">
+              Rosas que nunca se marchitan, como mi amor por ti
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Contador de tiempo juntos (editable desde js/config.js) -->
+        <div id="love-counter-wrap" class="love-counter reveal">
+          <p id="counter-title" class="counter-title">Cada instante a tu lado cuenta</p>
+          <div class="counter-grid" role="timer" aria-live="off">
+            <div class="counter-box">
+              <span id="count-days" class="counter-num">0</span>
+              <span class="counter-unit">Días</span>
+            </div>
+            <div class="counter-box">
+              <span id="count-hours" class="counter-num">00</span>
+              <span class="counter-unit">Horas</span>
+            </div>
+            <div class="counter-box">
+              <span id="count-minutes" class="counter-num">00</span>
+              <span class="counter-unit">Minutos</span>
+            </div>
+            <div class="counter-box">
+              <span id="count-seconds" class="counter-num">00</span>
+              <span class="counter-unit">Segundos</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-scroll-cue reveal">
+          <a href="#carta" class="scroll-pill">
+            <span>Descubre tu carta</span>
+            <span class="scroll-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CARTA ROMÁNTICA INTERACTIVA -->
+    <section id="carta" class="section letter-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p id="letter-eyebrow" class="eyebrow">Desde el fondo de mi corazón</p>
+          <h2 id="letter-section-title" class="section-title">Una Carta Para Ti</h2>
+        </div>
+
+        <div class="letter-stage reveal">
+          <!-- Sobre interactivo -->
+          <div id="envelope-wrapper" class="envelope-wrapper">
+            <div class="envelope" id="romantic-envelope">
+              <div class="envelope-back"></div>
+              <div class="envelope-letter-peek">
+                <span class="peek-script">Para ti...</span>
+              </div>
+              <div class="envelope-flap"></div>
+              <div class="envelope-front"></div>
+              <div class="wax-seal" aria-hidden="true">♥</div>
+            </div>
+
+            <p id="envelope-greeting" class="envelope-greeting">
+              Para la persona más especial de mi vida
+            </p>
+
+            <button id="toggle-letter-btn" class="btn-luxury" type="button" aria-expanded="false">
+              <span class="btn-shine" aria-hidden="true"></span>
+              <span id="toggle-letter-label" class="btn-text">💌 Abrir mi carta</span>
+            </button>
+          </div>
+
+          <!-- Papel de la carta con efecto de escritura progresiva -->
+          <article id="letter-paper" class="letter-paper" aria-hidden="true">
+            <div class="letter-ornament top" aria-hidden="true">✦ ♥ ✦</div>
+
+            <div id="letter-content" class="letter-content" aria-live="polite"></div>
+
+            <p id="letter-signature" class="letter-signature">Siempre tuyo/a ❤️</p>
+
+            <div class="letter-actions">
+              <button id="replay-letter-btn" class="btn-ghost" type="button">
+                ✨ Volver a escribir
+              </button>
+              <button id="show-full-letter-btn" class="btn-ghost" type="button">
+                Ver completa
+              </button>
+              <button id="close-letter-btn" class="btn-ghost" type="button">
+                Guardar carta
+              </button>
+            </div>
+
+            <div class="letter-ornament bottom" aria-hidden="true">✦ ♥ ✦</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GALERÍA DE RECUERDOS -->
+    <section id="recuerdos" class="section gallery-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p id="gallery-eyebrow" class="eyebrow">Instantes inolvidables</p>
+          <h2 id="gallery-title" class="section-title">NUESTROS MOMENTOS ESPECIALES</h2>
+          <p id="gallery-subtitle" class="section-subtitle">
+            Cada fotografía guarda un latido, una sonrisa y una historia que atesoro para siempre.
+          </p>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid">
+          <!-- Generado dinámicamente desde js/config.js -->
+        </div>
+
+        <p class="gallery-tip reveal">
+          💡 Haz clic en cualquier fotografía para verla en grande, o toca el ícono 📷 para probar tus propias fotos al instante.
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. SECCIÓN DE SORPRESAS -->
+    <section id="sorpresas" class="section surprises-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p id="surprises-eyebrow" class="eyebrow">Toca cada botón con el corazón</p>
+          <h2 id="surprises-title" class="section-title">Pequeñas Sorpresas Para Ti</h2>
+          <p id="surprises-subtitle" class="section-subtitle">
+            Cada detalle guarda un mensaje especial pensado únicamente para hacerte sonreír.
+          </p>
+        </div>
+
+        <div id="surprises-grid" class="surprises-grid reveal">
+          <!-- Los 4 botones interactivos se renderizan desde js/config.js -->
+        </div>
+
+        <!-- Panel animado de respuesta rápida / lluvia de amor -->
+        <div class="love-burst-bar reveal">
+          <button id="send-hearts-btn" class="btn-ghost btn-glow-soft" type="button">
+            ✨ Lluvia de corazones y pétalos
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIE DE PÁGINA ROMÁNTICO -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-heart" aria-hidden="true">❤️</div>
+        <p id="footer-dedication" class="footer-dedication">
+          Hecho con todo mi amor, pensando en cada detalle para ti.
+        </p>
+        <p id="footer-signature" class="footer-signature">Con todo mi corazón</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       MODAL INTERACTIVO DE SORPRESAS
+       ========================================================= -->
+  <div
+    id="surprise-modal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+  >
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Cerrar sorpresa">
+        ✕
+      </button>
+
+      <div id="modal-icon" class="modal-icon" aria-hidden="true">❤️</div>
+
+      <div id="modal-rose-wrap" class="modal-rose-wrap" hidden>
+        <img
+          src="assets/images/rosa-especial.jpg"
+          alt="Rosa roja luminosa para mi persona favorita"
+          class="modal-rose-img"
+        />
+      </div>
+
+      <h3 id="modal-title" class="modal-title">Mensaje Especial</h3>
+
+      <div id="modal-message" class="modal-message" aria-live="polite"></div>
+
+      <div class="modal-actions">
+        <button id="modal-next-btn" class="btn-luxury btn-small" type="button">
+          <span class="btn-shine" aria-hidden="true"></span>
+          <span class="btn-text">✨ Otro mensaje</span>
+        </button>
+        <button id="modal-ok-btn" class="btn-ghost" type="button">
+          Guardar en mi corazón ❤️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       LIGHTBOX PARA GALERÍA DE RECUERDOS
+       ========================================================= -->
+  <div
+    id="lightbox-modal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+    aria-hidden="true"
+  >
+    <div class="lightbox-card">
+      <button id="lightbox-close" class="modal-close" type="button" aria-label="Cerrar fotografía">
+        ✕
+      </button>
+      <div class="lightbox-image-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-info">
+        <span id="lightbox-date" class="lightbox-date"></span>
+        <h3 id="lightbox-title" class="lightbox-title"></h3>
+        <p id="lightbox-desc" class="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input oculto para previsualizar fotos propias directamente en la galería -->
+  <input id="photo-picker" type="file" accept="image/*" hidden />
+
+  <!-- Scripts organizados -->
+  <script src="js/config.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
